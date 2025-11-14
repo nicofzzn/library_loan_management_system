@@ -1,51 +1,24 @@
 class MembersController < ApplicationController
-  before_action :set_member, only: %i[ show update destroy ]
+  include Paginable
 
   # GET /members
   def index
-    @members = Member.all
+    @members = paginate(Member.all)
 
-    render json: @members
+    render json: { data: @members, pagination_meta: pagination_meta(@members) }
   end
 
   # GET /members/1
   def show
-    render json: @member
+    @member = Member.find(params.expect(:id))
+    render json: { data: @member }
   end
 
   # POST /members
   def create
-    @member = Member.new(member_params)
-
-    if @member.save
-      render json: @member, status: :created
-    else
-      render json: @member.errors, status: :unprocessable_content
-    end
+    id_card_number, name, email = params.expect(:id_card_number, :name, :email)
+    @member = Member.new(id_card_number:, name:, email:)
+    @member.save!
+    render json: { success: true, data: @member }, status: :created
   end
-
-  # PATCH/PUT /members/1
-  def update
-    if @member.update(member_params)
-      render json: @member
-    else
-      render json: @member.errors, status: :unprocessable_content
-    end
-  end
-
-  # DELETE /members/1
-  def destroy
-    @member.destroy!
-  end
-
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_member
-      @member = Member.find(params.expect(:id))
-    end
-
-    # Only allow a list of trusted parameters through.
-    def member_params
-      params.expect(member: [ :id_card_number, :name, :email ])
-    end
 end

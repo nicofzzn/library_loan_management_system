@@ -50,3 +50,7 @@ group :development, :test do
 end
 
 gem "dotenv-rails", "~> 3.1"
+
+gem "faker", "~> 3.5"
+
+gem "kaminari", "~> 1.2"

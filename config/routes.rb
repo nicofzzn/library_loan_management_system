@@ -12,15 +12,20 @@ Rails.application.routes.draw do
     get "", to: "index"
     post "", to: "create"
     get ":id", to: "show"
-    put ":id", to: "update"
-    delete ":id", to: "destroy"
   end
 
   namespace :members do
     get "", to: "index"
     post "", to: "create"
     get ":id", to: "show"
-    put ":id", to: "update"
-    delete ":id", to: "destroy"
   end
+
+  namespace :loans do
+    get "", to: "index"
+    post "", to: "create"
+    get ":id", to: "show"
+    post ":id/return", to: "return"
+  end
+
+  match "*unmatched", to: "application#route_not_found", via: :all
 end

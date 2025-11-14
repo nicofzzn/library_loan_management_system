@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  date_borrowed: 2025-11-13 07:49:37
+  due_date: 2025-11-13 07:49:37
+  date_returned: 2025-11-13 07:49:37
+
+two:
+  date_borrowed: 2025-11-13 07:49:37
+  due_date: 2025-11-13 07:49:37
+  date_returned: 2025-11-13 07:49:37

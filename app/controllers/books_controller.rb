@@ -1,51 +1,24 @@
 class BooksController < ApplicationController
-  before_action :set_book, only: %i[ show update destroy ]
+  include Paginable
 
   # GET /books
   def index
-    @books = Book.all
+    @books = paginate(Book.all)
 
-    render json: @books
+    render json: { data: @books, pagination_meta: pagination_meta(@books) }
   end
 
   # GET /books/1
   def show
-    render json: @book
+    @book = Book.find(params.expect(:id))
+    render json: { data: @book }
   end
 
   # POST /books
   def create
-    @book = Book.new(book_params)
-
-    if @book.save
-      render json: @book, status: :created
-    else
-      render json: @book.errors, status: :unprocessable_content
-    end
+    title, isbn, stock = params.expect(:title, :isbn, :stock)
+    @book = Book.new(title:, isbn:, stock:)
+    @book.save!
+    render json: { success: true, data: @book }, status: :created
   end
-
-  # PATCH/PUT /books/1
-  def update
-    if @book.update(book_params)
-      render json: @book
-    else
-      render json: @book.errors, status: :unprocessable_content
-    end
-  end
-
-  # DELETE /books/1
-  def destroy
-    @book.destroy!
-  end
-
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_book
-      @book = Book.find(params.expect(:id))
-    end
-
-    # Only allow a list of trusted parameters through.
-    def book_params
-      params.expect(book: [ :title, :isbn, :stock ])
-    end
 end

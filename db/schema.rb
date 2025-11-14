@@ -10,12 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_12_071828) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_13_004937) do
+  create_table "book_copies", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "book_id", null: false
+    t.string "status", null: false
+    t.index ["book_id"], name: "index_book_copies_on_book_id"
+  end
+
   create_table "books", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "isbn", null: false
     t.integer "stock", null: false
     t.string "title", null: false
     t.index ["isbn"], name: "index_books_on_isbn", unique: true
+  end
+
+  create_table "loans", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "book_copy_id", null: false
+    t.datetime "date_borrowed", null: false
+    t.datetime "date_returned"
+    t.datetime "due_date", null: false
+    t.bigint "member_id", null: false
+    t.index ["book_copy_id"], name: "index_loans_on_book_copy_id"
+    t.index ["member_id"], name: "index_loans_on_member_id"
   end
 
   create_table "members", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -25,4 +41,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_12_071828) do
     t.index ["email"], name: "index_members_on_email", unique: true
     t.index ["id_card_number"], name: "index_members_on_id_card_number", unique: true
   end
+
+  add_foreign_key "book_copies", "books"
+  add_foreign_key "loans", "book_copies"
+  add_foreign_key "loans", "members"
 end
