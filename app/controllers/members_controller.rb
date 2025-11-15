@@ -16,8 +16,8 @@ class MembersController < ApplicationController
 
   # POST /members
   def create
-    id_card_number, name, email = params.expect(:id_card_number, :name, :email)
-    @member = Member.new(id_card_number:, name:, email:)
+    member_params = params.permit(:id_card_number, :name, :email)
+    @member = Member.new(member_params)
     @member.save!
     render json: { success: true, data: @member }, status: :created
   end

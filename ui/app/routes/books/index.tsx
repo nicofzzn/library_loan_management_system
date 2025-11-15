@@ -3,9 +3,9 @@ import { NavLink } from 'react-router'
 import {
   getBooks,
   type Book,
-  type PaginationMeta,
 } from '~/api/books'
 import Table from './table'
+import type { PaginationMeta } from '~/api/interfaces'
 
 export default function () {
   const [books, setBooks] = useState<Book[]>([])

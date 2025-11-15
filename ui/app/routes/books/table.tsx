@@ -1,4 +1,5 @@
-import { type Book, type PaginationMeta } from '~/api/books'
+import { type Book } from '~/api/books'
+import type { PaginationMeta } from '~/api/interfaces'
 
 export default function Table({
   books,
