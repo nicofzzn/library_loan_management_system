@@ -1,20 +1,24 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+* install mysql
 
-Things you may want to cover:
+  https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
 
-* Ruby version
+* bundle gem and run server using
+  ```sh
+  % bundle install
+  ```
+  ```sh
+  % rails s
+  ```
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
+* go to `ui` folder, install dependencies and start the ui
+  ```sh
+  % cd ui
+  ```
+  ```sh
+  % yarn install
+  ```
+  ```sh
+  % yarn dev
+  ```
