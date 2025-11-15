@@ -16,8 +16,8 @@ class BooksController < ApplicationController
 
   # POST /books
   def create
-    title, isbn, stock = params.expect(:title, :isbn, :stock)
-    @book = Book.new(title:, isbn:, stock:)
+    book_params = params.permit(:title, :isbn, :stock)
+    @book = Book.new(book_params)
     @book.save!
     render json: { success: true, data: @book }, status: :created
   end

@@ -1,6 +1,6 @@
 module Paginable
   extend ActiveSupport::Concern
-  PER_PAGE = 10
+  PER_PAGE = 20
 
   def paginate(collection)
     collection.page(params[:page] || 1).per(params[:per_page] || Paginable::PER_PAGE)
