@@ -2,8 +2,19 @@ class LoansController < ApplicationController
   include Paginable
 
   def index
-    @loans = paginate(Loan.all)
-    render json: { data: @loans, pagination_meta: pagination_meta(@loans) }
+    @loans = paginate(Loan.includes(:member, book_copy: :book))
+    render(
+      json: { data: @loans, pagination_meta: pagination_meta(@loans) },
+      include: {
+        member: { only: :name },
+        book_copy: {
+          only: [],
+          include: {
+            book: { only: :title }
+          }
+        }
+      }
+    )
   end
 
   # GET /loans/1
@@ -14,11 +25,11 @@ class LoansController < ApplicationController
 
   # POST /loans
   def create
-    member_id, book_copy_id, date_borrowed, due_date = params.expect(:member_id, :book_copy_id, :date_borrowed, :due_date)
-    @loan = Loan.new(member_id:, book_copy_id:, date_borrowed:, due_date:)
+    loan_params = params.permit(:member_id, :book_id, :due_date)
+    @loan = Loan.new(**loan_params, date_borrowed: DateTime.now)
 
     @loan.save!
-    render json: @loan, status: :created
+    render json: { success: true, data: @loan }, status: :created
   end
 
   # POST /loans/:id/return

@@ -3,7 +3,11 @@ class MembersController < ApplicationController
 
   # GET /members
   def index
-    @members = paginate(Member.all)
+    if params[:page] == "-1"
+      @members = Member.page(1).per(Member.count)
+    else
+      @members = paginate(Member.all)
+    end
 
     render json: { data: @members, pagination_meta: pagination_meta(@members) }
   end

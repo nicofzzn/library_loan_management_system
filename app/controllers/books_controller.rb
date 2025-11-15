@@ -3,7 +3,11 @@ class BooksController < ApplicationController
 
   # GET /books
   def index
-    @books = paginate(Book.all)
+    if params[:page] == "-1"
+      @books = Book.page(1).per(Book.count)
+    else
+      @books = paginate(Book.all)
+    end
 
     render json: { data: @books, pagination_meta: pagination_meta(@books) }
   end

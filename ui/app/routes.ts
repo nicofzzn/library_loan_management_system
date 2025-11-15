@@ -16,6 +16,10 @@ export default [
       index('routes/members/index.tsx'),
       route('new', 'routes/members/new.tsx')
     ]),
+    route('loans', 'routes/loans/_.tsx', [
+      index('routes/loans/index.tsx'),
+      route('new', 'routes/loans/new.tsx')
+    ]),
     route('*', 'routes/not_found.tsx'),
   ]),
 ] satisfies RouteConfig
