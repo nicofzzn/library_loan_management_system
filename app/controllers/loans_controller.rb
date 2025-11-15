@@ -34,7 +34,8 @@ class LoansController < ApplicationController
 
   # POST /loans/:id/return
   def return
+    @loan = Loan.find(params[:id])
     Loan.return_book(@loan)
-    render json: @loan, status: :ok
+    render json: { success: true, data: @loan }, status: :ok
   end
 end

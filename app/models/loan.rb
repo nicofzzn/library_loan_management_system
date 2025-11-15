@@ -2,7 +2,8 @@ class Loan < ApplicationRecord
   belongs_to :book_copy
   belongs_to :member
 
-  validates :member_id, :book_id, :date_borrowed, :due_date, presence: true
+  validates :member_id, :date_borrowed, :due_date, presence: true
+  validates :book_id, presence: true, on: :create
   validate :book_copy_availability, on: :create, if: :book
   validate :multiple_active_loan, on: :create, if: :member_id
   validate :loan_duration, on: :create, if: :due_date
@@ -55,6 +56,6 @@ class Loan < ApplicationRecord
     end
 
     def loan_status
-      errors.add(:book_copy_id, "has already returned") if self.date_returned.present?
+      errors.add(:book_id, "has already returned") if self.date_returned.present?
     end
 end

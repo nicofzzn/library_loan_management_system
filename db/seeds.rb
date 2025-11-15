@@ -11,7 +11,7 @@
 Faker::Config.random = Random.new(42)
 
 # Create Books
-50.times do
+20.times do
   Book.create(
     isbn: Faker::Alphanumeric.unique.alphanumeric(number: 13),
     title: Faker::Book.unique.title,
@@ -19,7 +19,7 @@ Faker::Config.random = Random.new(42)
   )
 end
 
-30.times do
+10.times do
   first_name = Faker::Name.unique.first_name
   last_name = Faker::Name.unique.last_name
   name = first_name + " " + last_name
@@ -31,9 +31,8 @@ end
   )
 end
 
-Member.take(20).each do |member|
+Member.take(5).each do |member|
   book = Book.all.sample
-  book_copy = book.book_copies.available.first
   date_borrowed = DateTime.now
-  Loan.create(member:, book_copy:, date_borrowed:, due_date: date_borrowed + rand(1...30).days)
+  Loan.create(member:, book_id: book.id, date_borrowed:, due_date: date_borrowed + rand(1...30).days)
 end

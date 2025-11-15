@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router'
 import { useEffect, useState, type FormEventHandler } from 'react'
-import { createLoan, type CreateLoanResponse } from '~/api/loans'
+import { createLoan, type LoanResponse } from '~/api/loans'
 import { getMembers, type Member } from '~/api/members'
 import { getBooks, type Book } from '~/api/books'
 
@@ -28,7 +28,7 @@ export default function () {
         member_id: memberId,
         book_id: bookId,
         due_date: dueDate,
-      })) as CreateLoanResponse
+      })) as LoanResponse
 
       if (res.success) {
         setSuccessAlert('Loan created successfully')

@@ -40,7 +40,7 @@ export interface CreateLoanPayload {
   due_date: string
 }
 
-export interface CreateLoanResponse {
+export interface LoanResponse {
   success: boolean
   data?: Loan
   errors?: Record<string, string[]>
@@ -54,6 +54,22 @@ export async function createLoan(params: CreateLoanPayload) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(params)
+    })
+    const data = await res.json()
+
+    return data
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+export async function returnBook(loanId: number) {
+  try {
+    const res = await fetch(`http://localhost:3000/loans/${loanId}/return`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      }
     })
     const data = await res.json()
 

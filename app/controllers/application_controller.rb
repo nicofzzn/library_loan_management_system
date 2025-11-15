@@ -1,7 +1,4 @@
 class ApplicationController < ActionController::API
-  before_action do
-    sleep(0.3)
-  end
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
   rescue_from ActiveRecord::RecordInvalid, with: :unprocessable_entity
   rescue_from ActionController::ParameterMissing, with: :bad_request
